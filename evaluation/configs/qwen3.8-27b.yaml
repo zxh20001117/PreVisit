@@ -1,0 +1,31 @@
+services:
+  proxy_config: configs/proxy/simulator.json
+  simulator_dir: simulator
+chat:
+  provider: openai
+  base_url: http://127.0.0.1:8000/v1
+  model: Qwen3.8-27B
+  api_key_env: CHAT_API_KEY
+  extra_body:
+    chat_template_kwargs:
+      enable_thinking: false
+  temperature: 1.0
+  top_p: 0.95
+  max_tokens: 8192
+data:
+  system_prompt: configs/prompts/consultation.txt
+  datasets:
+    previsit-core:
+      dataset: evaluation/datasets/previsit-core.jsonl
+    mimic-iv:
+      dataset: evaluation/datasets/mimic-iv.jsonl
+reward:
+  hook: previsit.slime.reward.interaction.rubrics.consultation.grpo_conclusion_only.interaction_reward
+  config: configs/reward/grpo.yaml
+run:
+  run_id: qwen3.8-27b
+  output_root: ../eval_outputs
+  max_turns: 20
+  rollout_concurrency: 32
+  simulator_concurrency: 32
+  judge_concurrency: 32

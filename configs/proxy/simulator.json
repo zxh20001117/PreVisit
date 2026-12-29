@@ -1,0 +1,38 @@
+{
+  "host": "127.0.0.1",
+  "port": 8765,
+  "user_simulator_url": "http://127.0.0.1:7319/simulate",
+  "tools": {
+    "user_simulator": {
+      "qps": 32.0,
+      "burst": 8,
+      "queue_timeout_s": 360,
+      "connect_timeout_s": 10,
+      "timeout_s": 720,
+      "max_in_flight": 96,
+      "max_retries": 0,
+      "retry_backoff_s": 5.0
+    }
+  },
+  "reward_llm": {
+    "qps": null,
+    "max_in_flight": 192,
+    "queue_capacity": 10000,
+    "connect_timeout_s": 10,
+    "read_timeout_s": 240,
+    "write_timeout_s": 90,
+    "pool_timeout_s": 60,
+    "request_timeout_s": 600,
+    "first_chunk_timeout_s": 180,
+    "chunk_interval_timeout_s": 90,
+    "retry_attempts": 4,
+    "retry_base_s": 2,
+    "retry_max_s": 30,
+    "rate_limit_backoff_s": 10,
+    "upstream_cooldown_s": 10,
+    "upstream_retry_s": 30,
+    "base_url": "http://127.0.0.1:8001/v1",
+    "model": "judge-model",
+    "auth": "none"
+  }
+}

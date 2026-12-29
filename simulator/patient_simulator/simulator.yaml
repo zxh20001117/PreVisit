@@ -1,0 +1,100 @@
+# Relative data paths are resolved against this file, not the launch directory.
+data:
+  records: ../data/record.jsonl
+  dialogue_samples: ../data/dialogue_samples.jsonl
+
+# Set an integer to replay local sampling; null draws a new seed per init.
+seed: null
+realism:
+  enabled: true
+  topic_shift_probability: null
+  asr_error_probability: null
+  style_reference_probability: 0.6
+episode:
+  minimum_turn: 10
+  maximum_turn: 14
+
+consult:
+  # Each probability accepts a number or {choices: [...], weights: [...]}.
+  initial_probability: 0.5
+  start_probability: 0.5
+  after_completion_multiplier: 0.5
+  consecutive_refusals_to_exit: 2
+  allow_restart_on_conclusion_turn: false
+
+behavior:
+  when_asked:
+    in_consult:
+      answer: 0.7
+      answer_and_ask: 0.2
+      refuse_and_ask: 0.1
+    outside_consult:
+      answer: 0.5
+      answer_and_ask: 0.3
+      refuse_and_ask: 0.2
+  when_not_asked:
+    respond: 0.3
+    ask: 0.7
+  new_question_topics:
+    general_medical: 0.5
+    general_non_medical: 0.4
+    search: 0.05
+    identity: 0.05
+
+opening:
+  consult_instruction: >-
+    用自然口语主动透露病例中已有的一到两个主要不适，不完整汇报病历，保留其他信息等待追问。
+    只有一个症状就说一个；复查或体检等诉求按病例表达，不编造不适。
+    可以只陈述，不必强行以问题结尾。
+  non_consult_instruction: 自然地提出一个新问题，不披露自己的病情，不使用固定开场套话。
+  question_topics:
+    general_medical: 0.0
+    general_non_medical: 1.0
+    search: 0.0
+    identity: 0.0
+
+patient:
+  health_literacy:
+    choices: [较低, 一般, 能理解常见医学术语]
+    weights: [0.3333333333333333, 0.3333333333333333, 0.3333333333333333]
+  verbosity:
+    choices: [简短, 适中, 较详细]
+    weights: [0.4, 0.4, 0.2]
+  cooperation:
+    choices: [直接配合, 需要具体引导, 倾向先确认问题]
+    weights: [0.3333333333333333, 0.3333333333333333, 0.3333333333333333]
+  emotional_tone:
+    choices: [平静, 有些担心, 谨慎]
+    weights: [0.3333333333333333, 0.3333333333333333, 0.3333333333333333]
+  recall_precision:
+    choices: [大致记得, 记忆较清楚, 不确定时会说明]
+    weights: [0.3333333333333333, 0.3333333333333333, 0.3333333333333333]
+  expression_guidance:
+    choices: [使用自然口语，避免书面化总结。, 用自己的话表达，不照抄病历。, 围绕当下话题表达，避免机械罗列。]
+    weights: [0.3333333333333333, 0.3333333333333333, 0.3333333333333333]
+
+knowledge:
+  known_information:
+    - 仅描述病例和可见对话中有依据的自身症状、感受与经历。
+    - 优先描述最明显的不适，被追问时再补充病例已有的相关信息，不一次性复述完整病历。
+  unknown_information:
+    - 不推断病例和对话未提供的诊断、病因、检查结果、用药或其他经历。
+    - 病历中的专业分析不自动等同于患者本人已理解的知识。
+  medical_vocabulary:
+    较低: 主要使用日常词语，不理解的医学术语会请对方解释，不假装理解。
+    一般: 能理解常见的症状词语，遇到专业判断或陌生术语会询问。
+    能理解常见医学术语: 可以理解常见医学词语，但不因此知道病例未说明的诊断或检查结果。
+  recall_guidance:
+    大致记得: 可概括病例记载的时间和过程；不把不确定记忆编成精确数值。
+    记忆较清楚: 可以清楚复述病例明确记载的自身经历，不补充病例缺失的细节。
+    不确定时会说明: 对于病例没有记载或自己不确定的信息，明确说明不清楚或记不清。
+
+generation:
+  model: default
+  classifier_model: default
+  temperature: 0.8
+  # Transport token budget only. Patient text is never character-truncated.
+  max_tokens: 2048
+  advanced_revise: false
+  retry_attempts: 3
+  retry_delay_seconds: 1.0

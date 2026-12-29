@@ -1,0 +1,7 @@
+# Slime --custom-config-path for conclusion-only GRPO.
+interaction_grpo:
+  weights:
+    ask: 1.5
+    conclusion: 3.0
+    k_coverage: 1.5
+  require_conclusion: true

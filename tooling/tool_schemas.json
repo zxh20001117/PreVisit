@@ -1,0 +1,24 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "conclusion",
+      "description": "向用户交付当前问诊的阶段性整合结论。完整的用户可见正文放入 content；普通回应、解释和追问直接输出自然语言，不调用此工具。调用本工具的这一轮必须只有一个 conclusion 工具调用，调用前后不得输出任何其他可见文字；解释、判断和建议全部放入 content 参数。调用表示本阶段交付，不会自动终止对话；后续仍可回应用户新问题或新增信息。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "content": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S",
+            "description": "完整、可直接向用户展示或朗读的结论正文，包含本轮需要回应的问题、已有依据的判断与下一步建议；不含协议标记。"
+          }
+        },
+        "required": [
+          "content"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+]

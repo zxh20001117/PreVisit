@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "patient-simulator"
+version = "0.3.0"
+description = "Stateless patient simulation with a Python API and optional HTTP service"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115,<1", "httpx[socks]>=0.27,<1", "pydantic-settings>=2.5,<3",
+    "uvicorn[standard]>=0.30,<1", "typing-extensions>=4.12,<5",
+    "PyYAML>=6,<7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3,<9", "pytest-asyncio>=0.24,<1", "ruff"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["patient_simulator", "patient_simulator.*"]
+namespaces = false
+
+[tool.setuptools.package-data]
+patient_simulator = ["simulator.yaml"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

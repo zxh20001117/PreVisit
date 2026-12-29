@@ -1,0 +1,8 @@
+eval:
+  defaults:
+    custom_rm_path: previsit.slime.reward.interaction.rubrics.consultation.grpo_conclusion_only.full_eval_reward
+  datasets:
+    previsit_core:
+      path: ${oc.env:PREVISIT_CORE_DATA}
+    mimic_iv:
+      path: ${oc.env:PREVISIT_MIMIC_DATA}
